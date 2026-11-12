@@ -1,3 +1,3 @@
 # Mobile Application Development Labs
 
-Student ID: UGR-7254-16
+Student ID: UGR/7254/16

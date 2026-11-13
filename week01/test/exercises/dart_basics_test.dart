@@ -37,6 +37,9 @@ void main() {
       expect(() => bmiCategory(-5), throwsArgumentError);
     });
     // TODO(lab): Exercise 3 — before you write bmiCategory, add your own
+    test('return Overweight when BMI is 25', () {
+      expect(bmiCategory(25.0), 'Overweight');
+    });
     // test here for a value exactly on a boundary (for example 25.0).
     // Run it and watch it fail. Show the failing test to the TA at
     // Checkpoint B, then make it pass.

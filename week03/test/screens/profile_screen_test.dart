@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Widget app(Size size) => MediaQuery(
-        data: MediaQueryData(size: size),
-        child: const MaterialApp(home: Scaffold(body: ProfileScreen())),
-      );
+    data: MediaQueryData(size: size),
+    child: const MaterialApp(home: Scaffold(body: ProfileScreen())),
+  );
 
   testWidgets('shows name, stats and actions', (tester) async {
     await tester.pumpWidget(app(const Size(400, 800)));
@@ -17,18 +17,33 @@ void main() {
     expect(find.byIcon(Icons.settings), findsOneWidget);
   });
 
-  testWidgets('reports portrait or landscape from MediaQuery',
-      (tester) async {
+  testWidgets('reports portrait or landscape from MediaQuery', (tester) async {
     await tester.pumpWidget(app(const Size(400, 800)));
     expect(find.text('Orientation: portrait'), findsOneWidget);
 
     await tester.pumpWidget(app(const Size(800, 400)));
     expect(find.text('Orientation: landscape'), findsOneWidget);
   });
+  testWidgets('fits a 320px portrait screen without overflow', (tester) async {
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(size: Size(320, 640)),
+        child: const MaterialApp(
+          home: Scaffold(body: SizedBox(width: 320, child: ProfileScreen())),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+
+    final postsRect = tester.getRect(find.text('Posts'));
+    expect(postsRect.right, lessThanOrEqualTo(320));
+  });
 
   // TODO(lab): Task 4, step 1 — write this test BEFORE you build the
   // screen, run it and watch it fail. Pump ProfileScreen inside
   // SizedBox(width: 320), with a MediaQuery that reports a 320 x 640
+
   // portrait phone. Expect no exception (an overflow is an exception in a
   // test), and expect the stat label 'Posts' to end inside the 320 px.
 }

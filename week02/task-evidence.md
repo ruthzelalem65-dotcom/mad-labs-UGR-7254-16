@@ -94,3 +94,5 @@ It tracks its build count and logs lifecycle callbacks:
 
 Task 2 evidence is recorded above, including the home screen implementation and its test file.
 
+Task 3 evidence is recorded above, including lifecycle callback predictions, observed console output, and the logger test file.
+

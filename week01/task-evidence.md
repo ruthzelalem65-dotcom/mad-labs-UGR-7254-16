@@ -70,3 +70,13 @@ function are recorded in predictions.md. AI usage and verification
 
 are described in AI\_NOTE.md.
 
+\## Task 3 — Retrospective commit record
+
+
+
+The Campus Companion application structure is implemented in
+
+lib/app.dart. The widget test in test/app\_test.dart verifies that
+
+the application title and welcome message appear.
+

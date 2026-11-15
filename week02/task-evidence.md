@@ -96,3 +96,5 @@ Task 2 evidence is recorded above, including the home screen implementation and 
 
 Task 3 evidence is recorded above, including lifecycle callback predictions, observed console output, and the logger test file.
 
+Task 4 evidence is recorded above, including the Dart II exercise implementation, passing test suite, clean analyzer result, and AI-use note.
+

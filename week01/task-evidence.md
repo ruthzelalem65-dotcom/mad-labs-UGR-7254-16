@@ -80,3 +80,13 @@ lib/app.dart. The widget test in test/app\_test.dart verifies that
 
 the application title and welcome message appear.
 
+\## Task 4 — Retrospective commit record
+
+
+
+The eight Dart functions are implemented in
+
+lib/exercises/dart\_basics.dart. The exercise tests and full
+
+Flutter test suite passed, with 23 tests passing in total.
+

@@ -23,14 +23,14 @@ Task 4 — ProfileScreen: responsive layout
 | b. Build the ProfileScreen and run the tests again | I predict all three tests will pass when the required profile information, portrait and landscape layouts, and responsive design are implemented. | All three tests passed. The screen displayed the required profile information, detected portrait and landscape orientations, and fitted within a 320px-wide screen without overflow. | Yes |
 | c. Run `flutter analyze` | I predict Flutter will check the Dart files and report any code issues. | The first analysis reported two informational suggestions. After correcting the suggestions in `profile_screen.dart`, no analysis issues remained in that file. One informational suggestion remains in the teacher's test file. | Partly |
 
-Task 5 — Check an assistant's layout code
+## Task 5 — Check an assistant's layout code
 
 | Step | Prediction: what will you see? | What you saw | Same? |
-
-| a. Run `flutter analyze` on the original ScheduleRow code | I predict the analyzer will report an error because the `FilledButton` constructor does not accept `minWidth`. | The analyzer identified the invalid `minWidth` argument in `FilledButton`. | Yes |
-| b. Correct the button sizing and layout, then run `flutter analyze` again | I predict the compile error will disappear after replacing `minWidth` with `FilledButton.styleFrom(minimumSize: const Size(72, 40))` and giving the course details available space using `Expanded`. | The ScheduleRow code no longer had compile errors. One informational suggestion remained in the unrelated ProfileScreen test file. | Yes |
-| c. Run `flutter test test/exercises/schedule_row_test.dart` | I predict the widget test will pass without a layout overflow when a long course name is displayed at 320px width. | The ScheduleRow widget test passed, and no exception or layout overflow was reported. | Yes |
-| d. Review the original assistant answer and identify incorrect lines and explanations | I predict I will need to compare the original code with Flutter's documentation and analyzer feedback to identify incorrect code and explanations. | The original `schedule_row.md` file was not available in my local project, so I could not complete a line-by-line review of the saved answer. | No |
+| a. Predict the original code's behavior | I made predictions about whether the code would compile and how the course names "Mobile Applications Development" and "Compilers" would appear. I do not remember my exact predictions. | My predictions were incorrect. | No |
+| b. Run flutter analyze on the original code | I predicted that the analyzer would identify a problem. | The analyzer identified the invalid `minWidth` argument in `FilledButton`. | Yes |
+| c. Fix the compile error and run the widget test before adding Expanded | I do not remember my exact prediction for this step. | The widget test reported a RenderFlex overflow with the long course name. | No |
+| d. Fix the layout and run the widget test again | I expected the layout correction to prevent the overflow. | After wrapping the course `Column` in `Expanded`, the widget test passed without an exception. | Yes |
+| e. Review the original assistant answer | I expected to identify incorrect code and explanations. | I found that the `minWidth` argument was invalid, the explanations about Row constraints, ellipsis, and Spacer were incorrect, and the claim that the original layout had been tested without overflow was contradicted by the test. | Yes |
 
 Task 6 — NoteCard: your own design
 

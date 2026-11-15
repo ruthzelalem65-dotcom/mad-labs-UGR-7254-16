@@ -30,6 +30,10 @@ The predictions and observations are recorded in predictions.md.
 
 They cover lowercase r for hot reload and uppercase R for hot restart.
 
+The observations also record the behavior seen after hot reload
+
+and hot restart, including the Placeholder screen.
+
 
 
 \## Task 3 — Campus Companion shell

@@ -32,11 +32,11 @@ Task 5 — Drawer
 
 Task 6 — Return a result
 
-| Step                                                                                                         | Prediction                                                                                                                                       | What you saw                                                                              | Same? |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ----- |
-| a. Edit the name to Hana Tadesse. What does the address end with on the edit page the next time you open it? | The address will end with `/profile/edit?name=Hana+Tadesse`. The space in the name will be encoded as `+`.                                       | The edit page receives the current name through the `name` query parameter.               | Yes   |
-| b. Open the edit page and press back. What does push return?                                                 | `context.push<String>()` will return `null` because pressing Back does not return a saved name. The original profile name will remain unchanged. | Pressing Back returns without a new name, so the original profile name remains unchanged. | Yes   |
-
+| Step | Prediction | What I saw | Same? |
+|---|---|---|---|
+| a. Open Edit profile | The current profile name will be passed to the edit page through the `name` query parameter. | The edit page received the current name through the `name` query parameter. | Yes |
+| b. Change the name to Hana Tadesse and press Save | The edit page will return the new name using `context.pop(name)`, and the Profile screen will display Hana Tadesse. | The saved name is returned to the Profile screen and displayed there. | Yes |
+| c. Open Edit profile and press Cancel or Back | No new name will be returned. The original profile name will remain unchanged. | Cancel or Back returns `null`, so the original profile name remains unchanged. | Yes |
 ### Task 7 — Upcoming and Past tabs
 
 | Step | Prediction | What I saw | Same? |

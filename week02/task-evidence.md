@@ -92,3 +92,5 @@ It tracks its build count and logs lifecycle callbacks:
 
 \- `dispose
 
+Task 2 evidence is recorded above, including the home screen implementation and its test file.
+

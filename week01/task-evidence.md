@@ -90,3 +90,17 @@ lib/exercises/dart\_basics.dart. The exercise tests and full
 
 Flutter test suite passed, with 23 tests passing in total.
 
+\## Task 5 — Retrospective commit record
+
+
+
+The saved assistant answer was tested against the required inputs.
+
+The incorrect claims were identified, and the corrected
+
+capitalizeWords function was tested successfully. The predictions
+
+and observations are in predictions.md, and the AI reflection
+
+is in AI\_NOTE.md.
+

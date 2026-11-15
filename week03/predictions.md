@@ -22,9 +22,25 @@ Task 4 — ProfileScreen: responsive layout
 | a. Run the profile screen tests before building the screen | I predict the tests will fail because the starter ProfileScreen only displays the logo and does not contain the required profile information. | The tests failed because the name, statistics, actions, and orientation labels were missing. | Yes |
 | b. Build the ProfileScreen and run the tests again | I predict all three tests will pass when the required profile information, portrait and landscape layouts, and responsive design are implemented. | All three tests passed. The screen displayed the required profile information, detected portrait and landscape orientations, and fitted within a 320px-wide screen without overflow. | Yes |
 | c. Run `flutter analyze` | I predict Flutter will check the Dart files and report any code issues. | The first analysis reported two informational suggestions. After correcting the suggestions in `profile_screen.dart`, no analysis issues remained in that file. One informational suggestion remains in the teacher's test file. | Partly |
+
+Task 5 — Check an assistant's layout code
+
+| Step | Prediction: what will you see? | What you saw | Same? |
+
+| a. Run `flutter analyze` on the original ScheduleRow code | I predict the analyzer will report an error because the `FilledButton` constructor does not accept `minWidth`. | The analyzer identified the invalid `minWidth` argument in `FilledButton`. | Yes |
+| b. Correct the button sizing and layout, then run `flutter analyze` again | I predict the compile error will disappear after replacing `minWidth` with `FilledButton.styleFrom(minimumSize: const Size(72, 40))` and giving the course details available space using `Expanded`. | The ScheduleRow code no longer had compile errors. One informational suggestion remained in the unrelated ProfileScreen test file. | Yes |
+| c. Run `flutter test test/exercises/schedule_row_test.dart` | I predict the widget test will pass without a layout overflow when a long course name is displayed at 320px width. | The ScheduleRow widget test passed, and no exception or layout overflow was reported. | Yes |
+| d. Review the original assistant answer and identify incorrect lines and explanations | I predict I will need to compare the original code with Flutter's documentation and analyzer feedback to identify incorrect code and explanations. | The original `schedule_row.md` file was not available in my local project, so I could not complete a line-by-line review of the saved answer. | No |
+
 Task 6 — NoteCard: your own design
 
 | Step | Prediction: what will you see? | What you saw | Same? |
 | a. Run the NoteCard preview at 360px | I predict the card will display the title, body, tags, and edited date. The title will stay on one line, the body will show a maximum of three lines, and the tags will wrap if necessary. | The title was shortened with an ellipsis, the body displayed a maximum of three lines, and the tags and edited date remained visible. | Yes |
 | b. Run the preview at 900px | I predict the card will remain centered and will not become wider than 560px. | The card stayed at a reasonable width instead of stretching across the entire screen. | Yes |
 | c. Run `flutter test test/exercises/note_card_test.dart` | I predict all tests will pass, including the tests for the pin icon, long text, tags, dates, and card width. | All NoteCard tests passed, including the long-text and overflow tests at 320px, 360px, and 900px. | Yes |
+task 6 — Self-check: widget choices
+
+The two rows that can overflow are the title row and the tags/date row.
+
+- The title row needs an Expanded widget around the title Text so the title cannot push the pin icon off the card.
+- The tags/date row needs an Expanded widget around Wrap so the tags can wrap onto another line while keeping the date visible.

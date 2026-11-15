@@ -24,11 +24,12 @@ void main() {
     await tester.pumpWidget(app(const Size(800, 400)));
     expect(find.text('Orientation: landscape'), findsOneWidget);
   });
+
   testWidgets('fits a 320px portrait screen without overflow', (tester) async {
     await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(size: Size(320, 640)),
-        child: const MaterialApp(
+      const MediaQuery(
+        data: MediaQueryData(size: Size(320, 640)),
+        child: MaterialApp(
           home: Scaffold(body: SizedBox(width: 320, child: ProfileScreen())),
         ),
       ),
@@ -43,7 +44,6 @@ void main() {
   // TODO(lab): Task 4, step 1 — write this test BEFORE you build the
   // screen, run it and watch it fail. Pump ProfileScreen inside
   // SizedBox(width: 320), with a MediaQuery that reports a 320 x 640
-
   // portrait phone. Expect no exception (an overflow is an exception in a
   // test), and expect the stat label 'Posts' to end inside the 320 px.
 }

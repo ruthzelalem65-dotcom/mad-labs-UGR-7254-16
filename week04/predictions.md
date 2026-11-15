@@ -11,7 +11,8 @@ Task 2 — Event detail and navigation (initial behavior)
 | a. Open an event from the Events screen | The event detail screen will open and display the event information, with Share, Add to calendar, Bookmark, and Register controls. | The event detail screen opened and displayed the event information and controls. | Yes |
 | b. Check the bottom navigation bar while the detail screen is open | The bottom navigation bar will remain visible. | The bottom navigation bar remained visible while the detail screen was open. | Yes |
 | c. Switch between Events and Profile while the detail screen is open | I predict that switching tabs will return me to the selected tab, while the event detail screen will remain in the Events navigation stack. | The bottom navigation bar was visible, allowing me to switch tabs. | Yes|
-Task 3 — Four navigation branches
+Task 3 — Four navigation branches (initial behavior)
+
 
 | Step | Prediction | What you saw | Same? |
 | a. Remove the Notes destination from the bottom NavigationBar | Lost & found will move into the third position, and Profile will move into the second position. | Lost & found appeared as the third destination, and Profile moved into the second position. | Yes |

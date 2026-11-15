@@ -37,7 +37,11 @@ Task 6 — Return a result
 | a. Edit the name to Hana Tadesse. What does the address end with on the edit page the next time you open it? | The address will end with `/profile/edit?name=Hana+Tadesse`. The space in the name will be encoded as `+`.                                       | The edit page receives the current name through the `name` query parameter.               | Yes   |
 | b. Open the edit page and press back. What does push return?                                                 | `context.push<String>()` will return `null` because pressing Back does not return a saved name. The original profile name will remain unchanged. | Pressing Back returns without a new name, so the original profile name remains unchanged. | Yes   |
 
-### Task 7 — Self-check 3
+### Task 7 — Upcoming and Past tabs
 
-| Prediction: What will happen if `Expanded` is removed around `TabBarView`? | What I saw | Same? |
-| The `TabBarView` will have unbounded height because it is inside a `Column` without a height constraint. Flutter will show a layout error, and the tabs will not display correctly. | Flutter showed a layout error because the `TabBarView` had unbounded height. After restoring `Expanded`, the layout worked correctly. | Yes |
+| Step | Prediction | What I saw | Same? |
+|---|---|---|---|
+| a. Open the Events screen | I expect to see two tabs named Upcoming and Past. | The Events screen displayed the Upcoming and Past tabs. | Yes |
+| b. Open the Upcoming tab | I expect to see only events whose dates are in the future. | The Upcoming tab displayed upcoming events. | Yes |
+| c. Open the Past tab | I expect to see only events that have already happened. | The Past tab displayed past events. | Yes |
+| d. Check the layout when a tab has no events | I expect an appropriate empty-state message. | The app displays a message when the selected event list is empty. | Yes |

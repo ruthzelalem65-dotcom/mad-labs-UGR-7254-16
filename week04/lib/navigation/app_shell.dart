@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -72,7 +73,7 @@ class AppDrawer extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Icon(Icons.check_circle_outline),
+            leading: const Icon(Icons.how_to_reg),
             title: const Text('Check-in'),
             onTap: () {
               Navigator.pop(context);
@@ -86,6 +87,12 @@ class AppDrawer extends StatelessWidget {
               Navigator.pop(context);
               context.push(Routes.about);
             },
+          ),
+          const Divider(),
+          const AboutListTile(
+            icon: Icon(Icons.info_outline),
+            applicationName: 'Campus Companion',
+            applicationVersion: '0.4.0',
           ),
         ],
       ),

@@ -13,7 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Future<void> pumpApp(WidgetTester tester, {String? initial}) async {
-    final router = initial == null ? createRouter() : createRouter(initialLocation: initial);
+    final router = initial == null
+        ? createRouter()
+        : createRouter(initialLocation: initial);
     await tester.pumpWidget(CampusCompanionApp(router: router));
     await tester.pumpAndSettle();
   }
@@ -34,8 +36,9 @@ void main() {
   });
 
   group('event detail', () {
-    testWidgets('tapping a card pushes the detail and back returns',
-        (tester) async {
+    testWidgets('tapping a card pushes the detail and back returns', (
+      tester,
+    ) async {
       await pumpApp(tester);
       final first = sampleEvents.first;
       // The app uses the real clock, so the sample event may already be
@@ -50,12 +53,26 @@ void main() {
 
       expect(find.byType(EventDetailScreen), findsOneWidget);
       expect(find.text(first.description), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing,
-          reason: 'detail covers the shell');
+      expect(
+        find.byType(NavigationBar),
+        findsNothing,
+        reason: 'detail covers the shell',
+      );
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(EventsScreen), findsOneWidget);
+    });
+    testWidgets('unknown event shows Event not found', (tester) async {
+      await pumpApp(tester, initial: '/events/nope');
+
+      expect(find.text('Event not found'), findsOneWidget);
+    });
+
+    testWidgets('unknown route shows the error page', (tester) async {
+      await pumpApp(tester, initial: '/nothing');
+
+      expect(find.text('No route for /nothing'), findsOneWidget);
     });
 
     // TODO(lab): Task 4 — write two tests here before you change
@@ -87,8 +104,9 @@ void main() {
   });
 
   group('tabs', () {
-    testWidgets('Upcoming and Past split the feed by the injected clock',
-        (tester) async {
+    testWidgets('Upcoming and Past split the feed by the injected clock', (
+      tester,
+    ) async {
       // Standalone screen: no router needed for the tab behaviour.
       await tester.pumpWidget(
         MaterialApp(

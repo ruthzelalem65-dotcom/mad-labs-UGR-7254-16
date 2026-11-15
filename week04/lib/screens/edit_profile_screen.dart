@@ -31,7 +31,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final name = _controller.text.trim();
     if (name.isEmpty) return;
     // TODO(lab): Task 6 — return the name to the caller with context.pop.
-    context.pop();
+    context.pop(name);
   }
 
   @override

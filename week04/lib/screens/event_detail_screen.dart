@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../models/event.dart';
 
-/// Full-screen detail for one event. Pushed on the root navigator, so it
-/// covers the bottom navigation bar and gets an automatic back button.
+/// Full-screen detail for one event. Pushed on the root navigator.
 class EventDetailScreen extends StatelessWidget {
   const EventDetailScreen({required this.event, super.key});
 
-  /// Null when the id in the URL does not match any event (deep link to a
-  /// deleted event, typo in the address bar).
   final Event? event;
 
   @override
   Widget build(BuildContext context) {
     final event = this.event;
+
     if (event == null) {
       return Scaffold(
         appBar: AppBar(),
@@ -22,6 +20,7 @@ class EventDetailScreen extends StatelessWidget {
     }
 
     final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: Text(event.title)),
       body: ListView(
@@ -51,10 +50,53 @@ class EventDetailScreen extends StatelessWidget {
           ],
         ],
       ),
-      // TODO(lab): Task 2 — add a BottomAppBar (CircularNotchedRectangle)
-      // with Share, Add to calendar and Bookmark IconButtons, and a docked
-      // FloatingActionButton.extended 'Register' (endDocked) that shows a
-      // SnackBar 'Registered for <title>'.
+
+      bottomNavigationBar: BottomAppBar(
+        shape: const CircularNotchedRectangle(),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            IconButton(
+              tooltip: 'Share',
+              onPressed: () {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text('Share ${event.title}')));
+              },
+              icon: const Icon(Icons.share),
+            ),
+            IconButton(
+              tooltip: 'Add to calendar',
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Add ${event.title} to calendar')),
+                );
+              },
+              icon: const Icon(Icons.calendar_today),
+            ),
+            IconButton(
+              tooltip: 'Bookmark',
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Bookmarked ${event.title}')),
+                );
+              },
+              icon: const Icon(Icons.bookmark_border),
+            ),
+          ],
+        ),
+      ),
+
+      floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Registered for ${event.title}')),
+          );
+        },
+        icon: const Icon(Icons.confirmation_number),
+        label: const Text('Register'),
+      ),
     );
   }
 }

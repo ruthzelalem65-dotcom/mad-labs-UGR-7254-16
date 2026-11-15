@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/sample_events.dart';
 import '../models/event.dart';
+import '../navigation/router.dart';
 import '../widgets/event_card.dart';
 
 /// The events feed.
-///
-/// [now] is injectable so tests (and the sample data) do not depend on the
-/// real clock.
-// TODO(lab): Task 2 — tapping an EventCard opens EventDetailScreen for
-// that event: first with Navigator.push, then (Task 4) with go_router.
-// TODO(lab): Task 7 — split the feed into 'Upcoming' and 'Past' tabs with a
-// DefaultTabController, a TabBar and a TabBarView. Use event.isUpcoming(now:
-// clock). Show 'No upcoming events' / 'No past events' when a tab is empty.
 class EventsScreen extends StatelessWidget {
   const EventsScreen({this.now, super.key});
 
@@ -23,11 +17,34 @@ class EventsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final clock = now ?? DateTime.now();
+
     final upcoming = sampleEvents
         .where((e) => e.isUpcoming(now: clock))
         .toList();
 
-    return _EventList(events: upcoming, emptyText: 'No upcoming events');
+    final past = sampleEvents.where((e) => !e.isUpcoming(now: clock)).toList();
+
+    return DefaultTabController(
+      length: 2,
+      child: Column(
+        children: [
+          const TabBar(
+            tabs: [
+              Tab(text: 'Upcoming'),
+              Tab(text: 'Past'),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              children: [
+                _EventList(events: upcoming, emptyText: 'No upcoming events'),
+                _EventList(events: past, emptyText: 'No past events'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -45,7 +62,13 @@ class _EventList extends StatelessWidget {
 
     Widget item(BuildContext context, int index) {
       final event = events[index];
-      return EventCard(event: event);
+
+      return EventCard(
+        event: event,
+        onTap: () {
+          context.push(Routes.eventDetailFor(event.id));
+        },
+      );
     }
 
     return LayoutBuilder(
@@ -61,6 +84,7 @@ class _EventList extends StatelessWidget {
             itemBuilder: item,
           );
         }
+
         return ListView.builder(
           padding: const EdgeInsets.all(8),
           itemCount: events.length,

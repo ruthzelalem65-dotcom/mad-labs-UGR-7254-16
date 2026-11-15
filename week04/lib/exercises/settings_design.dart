@@ -1,16 +1,3 @@
-// Lab Task 8 — Your own design: where does Settings go?
-//
-// A small app with the same shape as Campus Companion: three tabs in a
-// StatefulShellRoute, an AppBar and a Drawer. The requirement:
-//
-//   Settings must be reachable from every tab and must hide the bottom bar.
-//
-// Decide how the user opens Settings and on which navigator its route
-// goes. Write your two decisions in DECISIONS.md, then implement them.
-//
-// Run it:  flutter run -d chrome -t lib/exercises/settings_design.dart
-// Test it: flutter test test/exercises/settings_design_test.dart
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -60,8 +47,13 @@ GoRouter createDesignRouter({String initialLocation = DesignRoutes.home}) {
           ),
         ],
       ),
-      // TODO(lab): Task 8 — the route for DesignRoutes.settings. Which
-      // navigator must it be on so that it hides the bottom bar?
+
+      // Settings is outside the shell, on the root navigator.
+      GoRoute(
+        path: DesignRoutes.settings,
+        parentNavigatorKey: designRootKey,
+        builder: (context, state) => const SettingsPage(),
+      ),
     ],
   );
 }
@@ -101,6 +93,14 @@ class DesignShell extends StatelessWidget {
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(child: Text('Settings design')),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Settings'),
+              onTap: () {
+                Navigator.pop(context);
+                context.push(DesignRoutes.settings);
+              },
+            ),
             const AboutListTile(
               icon: Icon(Icons.info_outline),
               applicationName: 'Settings design',
@@ -108,8 +108,6 @@ class DesignShell extends StatelessWidget {
           ],
         ),
       ),
-      // TODO(lab): Task 8 — a way to open Settings from every tab. Choose
-      // where it goes and write the reason in DECISIONS.md.
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
@@ -135,7 +133,6 @@ class _TabPage extends StatelessWidget {
   }
 }
 
-/// The Settings screen itself is given. Where it goes is your decision.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 

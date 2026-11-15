@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/sample_events.dart';
 import '../screens/about_screen.dart';
 import '../screens/check_in_screen.dart';
+import '../screens/edit_profile_screen.dart';
+import '../screens/event_detail_screen.dart';
 import '../screens/events_screen.dart';
+import '../screens/lost_found_screen.dart';
+import '../screens/notes_screen.dart';
 import '../screens/profile_screen.dart';
 import 'app_shell.dart';
 
-/// Route paths in one place so screens never hard-code strings twice.
 abstract final class Routes {
   static const events = '/events';
   static const eventDetail = '/events/:id';
@@ -21,10 +25,6 @@ abstract final class Routes {
   static String eventDetailFor(String id) => '/events/$id';
 }
 
-/// The root navigator hosts full-screen routes (detail, edit, about) that
-/// cover the bottom navigation bar. Each shell branch has its own
-/// navigator, which is what keeps the tab's back stack when you switch
-/// tabs and come back.
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 GoRouter createRouter({String initialLocation = Routes.events}) {
@@ -32,6 +32,12 @@ GoRouter createRouter({String initialLocation = Routes.events}) {
     navigatorKey: rootNavigatorKey,
     initialLocation: initialLocation,
     debugLogDiagnostics: false,
+
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: const Text('Not found')),
+      body: Center(child: Text('No route for ${state.uri}')),
+    ),
+
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -42,26 +48,55 @@ GoRouter createRouter({String initialLocation = Routes.events}) {
               GoRoute(
                 path: Routes.events,
                 builder: (context, state) => const EventsScreen(),
-                // TODO(lab): Task 4 — add a nested GoRoute(path: ':id') that
-                // builds EventDetailScreen for state.pathParameters['id']
-                // (null event when no sample event matches). Give it
-                // parentNavigatorKey: rootNavigatorKey so it covers the
-                // navigation bar.
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'];
+                      final matches = sampleEvents.where(
+                        (event) => event.id == id,
+                      );
+
+                      final event = matches.isEmpty ? null : matches.first;
+
+                      return EventDetailScreen(event: event);
+                    },
+                  ),
+                ],
               ),
             ],
           ),
-          // TODO(lab): Task 3 — add branches for Routes.notes (NotesScreen)
-          // and Routes.lostFound (LostFoundScreen), in that order, between
-          // events and profile. Then add the matching destinations in
-          // AppShell.
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.notes,
+                builder: (context, state) => const NotesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.lostFound,
+                builder: (context, state) => const LostFoundScreen(),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
-                // TODO(lab): Task 6 — nested GoRoute(path: 'edit') on the
-                // root navigator that builds EditProfileScreen with
-                // initialName from state.uri.queryParameters['name'].
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => EditProfileScreen(
+                      initialName: state.uri.queryParameters['name'] ?? '',
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -76,8 +111,5 @@ GoRouter createRouter({String initialLocation = Routes.events}) {
         builder: (context, state) => const AboutScreen(),
       ),
     ],
-    // TODO(lab): Task 4 — an errorBuilder for locations that match no
-    // route: a Scaffold with the AppBar title 'Not found' and the text
-    // 'No route for <location>' (state.uri). Write its test first.
   );
 }

@@ -5,7 +5,7 @@ Task 1 — Named routes demo (initial behavior)
 | b. Press Back twice from Event 42 | First, the Events list will appear; then the home page. | Back returned to the Events list, then the home page. | Yes |
 | c. Open `/events/abc` directly | The Unknown route screen will show No screen for /events/abc. | The home page appeared instead. | No |
 
-Task 2 — Event detail and navigation
+Task 2 — Event detail and navigation (initial behavior)
 
 | Step | Prediction | What you saw | Same? |
 | a. Open an event from the Events screen | The event detail screen will open and display the event information, with Share, Add to calendar, Bookmark, and Register controls. | The event detail screen opened and displayed the event information and controls. | Yes |

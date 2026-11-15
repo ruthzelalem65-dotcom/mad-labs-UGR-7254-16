@@ -152,15 +152,13 @@ class Wallet {
 }
 
 // Exercise 7 — Futures
-
 Future<String> fetchGreeting(
   String name, {
   Duration delay = const Duration(milliseconds: 10),
 }) async {
-  await Future.delayed(delay);
+  await Future<void>.delayed(delay);
   return 'Hello, $name';
 }
-
 Future<List<String>> fetchAllGreetings(List<String> names) {
   return Future.wait(names.map((name) => fetchGreeting(name)));
 }

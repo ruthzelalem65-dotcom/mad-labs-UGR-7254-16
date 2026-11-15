@@ -1,4 +1,4 @@
-Task 1 — Named routes demo
+Task 1 — Named routes demo (initial behavior)
 
 | Step | Prediction | What you saw | Same? |
 | a. Open `/events/42` directly | The Event 42 screen will show Career fair. | The home page appeared instead. Navigating through All events and selecting Career fair opened Event 42 — Career fair. | No |

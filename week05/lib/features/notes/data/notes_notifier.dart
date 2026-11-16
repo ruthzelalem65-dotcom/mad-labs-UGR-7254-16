@@ -12,8 +12,7 @@ part 'notes_notifier.g.dart';
 /// Mutating the list in place (`state.add(...)`) would change nothing on
 /// screen — and here it throws, so the mistake is caught immediately.
 @riverpod
-class Notes extends _$Notes {
-  // TODO(lab): Task 1 — implement add, update, remove and togglePinned.
+class Notes extends _$Notes {  // TODO(lab): Task 1 — implement add, update, remove and togglePinned.
   // The contract is test/features/notes/notes_notifier_test.dart.
 
   // ignore: prefer_final_fields — incremented once Task 1 is done
@@ -24,35 +23,60 @@ class Notes extends _$Notes {
 
   /// Adds a note with id `'n$_nextId'` (then increments) and returns it.
   Note add({required String title, required String body, DateTime? now}) {
-    throw UnimplementedError('add: next id would be n$_nextId');
-  }
+  final note = Note(
+    id: 'n${_nextId++}',
+    title: title,
+    body: body,
+    updatedAt: now ?? DateTime.now(),
+  );
 
+  state = List.unmodifiable([...state, note]);
+
+  return note;
+}
   /// Replaces the note with the same id, setting updatedAt to [now].
   void update(Note updated, {DateTime? now}) {
-    throw UnimplementedError();
-  }
-
-  /// Removes the note with this id. Other notes stay.
-  void remove(String id) {
-    throw UnimplementedError();
-  }
-
+  state = List.unmodifiable([
+    for (final note in state)
+      if (note.id == updated.id)
+        updated.copyWith(updatedAt: now ?? DateTime.now())
+      else
+        note,
+  ]);
+}  /// Removes the note with this id. Other notes stay.
+ void remove(String id) {
+  state = List.unmodifiable([
+    for (final note in state)
+      if (note.id != id) note,
+  ]);
+}
   /// Flips `isPinned` of the note with this id.
   void togglePinned(String id) {
-    throw UnimplementedError();
-  }
-}
+  state = List.unmodifiable([
+    for (final note in state)
+      if (note.id == id)
+        note.copyWith(isPinned: !note.isPinned)
+      else
+        note,
+  ]);
+}}
 
 /// Derived state: pinned first, then most recently updated. Recomputed
 /// only when [notesProvider] changes.
 @riverpod
 List<Note> sortedNotes(Ref ref) {
-  // TODO(lab): Task 1 — return the notes in this order, without changing
-  // the list that notesProvider holds.
-  return ref.watch(notesProvider);
-}
+  final notes = [...ref.watch(notesProvider)];
 
-/// One note by id, or null. A family provider.
+  notes.sort((a, b) {
+    if (a.isPinned != b.isPinned) {
+      return a.isPinned ? -1 : 1;
+    }
+
+    return b.updatedAt.compareTo(a.updatedAt);
+  });
+
+  return notes;
+}/// One note by id, or null. A family provider.
 @riverpod
 Note? noteById(Ref ref, String id) {
   return ref.watch(notesProvider).where((n) => n.id == id).firstOrNull;

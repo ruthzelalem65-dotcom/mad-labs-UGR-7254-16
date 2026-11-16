@@ -1,5 +1,7 @@
+
 import 'package:campus_companion/core/router/router.dart';
 import 'package:campus_companion/features/profile/data/profile_notifier.dart';
+import 'package:campus_companion/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,10 +34,31 @@ void main() {
     expect(find.text('Hana Tadesse'), findsOneWidget);
   });
 
-  // TODO(lab): Task 3 — write this test before you change ProfileScreen,
-  // and run it to see it fail. Start the app at Routes.profile with
-  // profileProvider overridden to a profile of your own (a name, a
-  // programme and a year that are not the defaults). Expect the screen to
-  // show all three. The worked example is the override test in
-  // test/exercises/lecture_reminders_test.dart.
+  testWidgets('profile screen displays the overridden profile',
+      (tester) async {
+    await pumpApp(
+      tester,
+      initialLocation: Routes.profile,
+      overrides: [
+        profileProvider.overrideWithValue(
+          const Profile(
+            name: 'Mimi Tesfaye',
+            programme: 'Software Engineering',
+            year: 4,
+          ),
+        ),
+      ],
+    );
+
+    expect(find.text('Mimi Tesfaye'), findsOneWidget);
+expect(find.byType(RichText), findsWidgets);
+
+final richText = tester.widgetList<RichText>(find.byType(RichText));
+final profileText = richText
+    .map((widget) => widget.text.toPlainText())
+    .join(' ');
+
+expect(profileText, contains('Software Engineering'));
+expect(profileText, contains('year 4'));
+  });
 }

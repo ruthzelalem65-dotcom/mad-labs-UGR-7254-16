@@ -1,16 +1,3 @@
-// Lab Task 4 — Your own design: bookmarks.
-//
-// A small app with a list of talks. The requirement:
-//
-//   The bookmark count in the app bar, the icon on each talk and the
-//   Saved page always agree. A bookmark stays when the user opens Saved
-//   and comes back.
-//
-// Decide what the state is, where it lives and which widgets watch it.
-// Write your decisions in DECISIONS.md, then implement them.
-//
-// Run it:  flutter run -d chrome -t lib/exercises/bookmarks_design.dart
-// Test it: flutter test test/exercises/bookmarks_design_test.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +17,27 @@ const talks = [
   Talk(id: 't3', title: 'Testing with fakes'),
   Talk(id: 't4', title: 'Offline-first apps'),
 ];
+
+// Shared state: a Set containing the IDs of bookmarked talks.
+class BookmarksNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => {};
+
+  void toggle(String talkId) {
+    final updated = {...state};
+
+    if (!updated.add(talkId)) {
+      updated.remove(talkId);
+    }
+
+    state = updated;
+  }
+}
+
+final bookmarksProvider =
+    NotifierProvider<BookmarksNotifier, Set<String>>(
+  BookmarksNotifier.new,
+);
 
 class BookmarksApp extends StatelessWidget {
   const BookmarksApp({super.key});
@@ -55,7 +63,9 @@ class TalksPage extends StatelessWidget {
             icon: const Icon(Icons.bookmarks_outlined),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute<void>(builder: (_) => const SavedPage()),
+              MaterialPageRoute<void>(
+                builder: (_) => const SavedPage(),
+              ),
             ),
           ),
         ],
@@ -73,52 +83,63 @@ class TalksPage extends StatelessWidget {
   }
 }
 
-/// Keeps its own `_saved` flag, so no other widget can see it.
-class BookmarkButton extends StatefulWidget {
+// Watches the shared provider to display the correct icon.
+class BookmarkButton extends ConsumerWidget {
   const BookmarkButton({required this.talk, super.key});
 
   final Talk talk;
 
   @override
-  State<BookmarkButton> createState() => _BookmarkButtonState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final saved = ref.watch(bookmarksProvider).contains(talk.id);
 
-class _BookmarkButtonState extends State<BookmarkButton> {
-  // TODO(lab): Task 4 — this flag is local widget state. Decide what the
-  // shared state is and where it lives (DECISIONS.md), then change this
-  // widget, BookmarkCount and SavedPage so that all three agree.
-  bool _saved = false;
-
-  @override
-  Widget build(BuildContext context) {
     return IconButton(
-      tooltip: _saved ? 'Remove bookmark' : 'Bookmark',
-      icon: Icon(_saved ? Icons.bookmark : Icons.bookmark_border),
-      onPressed: () => setState(() => _saved = !_saved),
+      tooltip: saved ? 'Remove bookmark' : 'Bookmark',
+      icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
+      onPressed: () {
+        ref.read(bookmarksProvider.notifier).toggle(talk.id);
+      },
     );
   }
 }
 
-class BookmarkCount extends StatelessWidget {
+// Watches the shared provider to display the current count.
+class BookmarkCount extends ConsumerWidget {
   const BookmarkCount({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // TODO(lab): Task 4 — show the real number of bookmarks.
-    return const Center(child: Text('Bookmarks: 0'));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(bookmarksProvider).length;
+
+    return Center(child: Text('Bookmarks: $count'));
   }
 }
 
-class SavedPage extends StatelessWidget {
+// Watches the same provider to display all bookmarked talks.
+class SavedPage extends ConsumerWidget {
   const SavedPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // TODO(lab): Task 4 — list the bookmarked talks, each with its
-    // BookmarkButton. Keep the empty text when there are none.
+  Widget build(BuildContext context, WidgetRef ref) {
+    final savedIds = ref.watch(bookmarksProvider);
+    final savedTalks = talks
+        .where((talk) => savedIds.contains(talk.id))
+        .toList();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Saved')),
-      body: const Center(child: Text('No bookmarks yet.')),
+      body: savedTalks.isEmpty
+          ? const Center(child: Text('No bookmarks yet.'))
+          : ListView(
+              children: [
+                for (final talk in savedTalks)
+                  ListTile(
+                    title: Text(talk.title),
+                    trailing: BookmarkButton(talk: talk),
+                  ),
+              ],
+            ),
     );
   }
 }
+
